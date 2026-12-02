@@ -78,8 +78,21 @@ left.addEventListener("click",()=>{
 /////////////           today
 
 const today = new Date();
-const month = today.getMonth() + 1;
-const day = today.getDate();
+let month;
+let day;
+const hours = today.getHours();
+
+if(16 <= hours){
+    //const tomorrow = new Date(today);
+    //tomorrow.setDate(tomorrow.getDate() + 1)
+
+    today.setDate(today.getDate() + 1)
+    month = today.getMonth() + 1;
+    day = today.getDate();
+}else{
+    today.setDate(today.getDate() + 1)
+    month = today.getMonth() + 1;
+}
 
 let todaystr = `${month}.${day}`;
 
