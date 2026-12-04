@@ -90,7 +90,7 @@ if(16 <= hours){
     month = today.getMonth() + 1;
     day = today.getDate();
 }else{
-    today.setDate(today.getDate() + 1)
+    day = today.getDate();
     month = today.getMonth() + 1;
 }
 
