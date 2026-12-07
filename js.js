@@ -3,7 +3,7 @@ let tr = document.getElementById("tr");
 let tabbody = document.getElementById("tabbody");
 let right = document.getElementById("m-right");
 let left = document.getElementById("m-left");
-let date = document.getElementById("date");
+let dateE = document.getElementById("date");
 let koza = document.getElementById("koza");
 let kumi = document.getElementById("kumi");
 let cap = document.getElementById("cap");
@@ -79,6 +79,7 @@ left.addEventListener("click",()=>{
 
 const today = new Date();
 let month;
+let date;
 let day;
 const hours = today.getHours();
 
@@ -88,13 +89,15 @@ if(16 <= hours){
 
     today.setDate(today.getDate() + 1)
     month = today.getMonth() + 1;
-    day = today.getDate();
+    date = today.getDate();
+    day = today.getDay();
 }else{
-    day = today.getDate();
     month = today.getMonth() + 1;
+    date = today.getDate();
+    day = today.getDay();
 }
 
-let todaystr = `${month}.${day}`;
+let todaystr = `${month}.${date}`;
 
 let today_i = 0;
 
@@ -114,7 +117,7 @@ function cal(){
     let kumi_i = kumi.value;
     let koza_i = koza_val.indexOf(koza.value) + 1;
 
-    date.textContent = dat[d][0][0]
+    dateE.textContent = dat[d][0][0]
 
     let isprev = false;
     if(d < today_i){
@@ -128,7 +131,7 @@ function cal(){
     types[dat[d][0][1]].forEach(([p,len,by],j)=>{
         let class_i = by == 1 ? kumi_a[j] : koza_a[j];
         add(p,class_i,len == 2,isprev)
-        if(p+len-1 == 3){
+        if(p+len-1 == 3 && day != 4){
             add(0,classes.indexOf("SHR"),false,isprev)
         }
     })
