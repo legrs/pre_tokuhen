@@ -131,8 +131,15 @@ function cal(){
     types[dat[d][0][1]].forEach(([p,len,by],j)=>{
         let class_i = by == 1 ? kumi_a[j] : koza_a[j];
         add(p,class_i,len == 2,isprev)
-        if(p+len-1 == 3 && day != 4){
-            add(0,classes.indexOf("SHR"),false,isprev)
+        if(p+len-1 == 3){
+            if(d==0 || d == dat.length - 1){
+                add(0,classes.indexOf("SHR"),false,isprev);
+            }else{
+                if(dat[d-1][0][1]==1){
+                }else{
+                    add(0,classes.indexOf("SHR"),false,isprev);
+                }
+            }
         }
     })
     if(dat[d][0][2]){
